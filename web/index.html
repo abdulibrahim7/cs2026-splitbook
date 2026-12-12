@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitbook — Lap debrief</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+<header><div class="wrap"><span class="brand"><i></i>Splitbook</span><span class="flag">LOCAL SESSION</span></div></header>
+<main class="wrap">
+  <div class="intro"><div><div class="tag">DRIVER COACHING / 01</div><h1>Lap debrief</h1></div>
+  <button id="sample" class="outline">Load example →</button></div>
+  <div class="grid">
+    <form id="entry" class="panel">
+      <h2>Compare two laps</h2>
+      <label for="track">Circuit &amp; layout</label>
+      <input id="track" required maxlength="65" value="Buttonwillow 13CW">
+      <div class="split"><span class="label">Sector times in seconds</span><button type="button" class="link" id="toggle">Paste CSV</button></div>
+      <div id="times"></div>
+      <textarea aria-label="Timing sheet" id="csv" maxlength="4096" rows="5" hidden>sector,reference,driver
+1,24.000,24.600
+2,50.000,50.900
+3,35.000,34.800</textarea>
+      <fieldset><legend>Rank losses by</legend>
+        <div class="buttons"><label><input type="radio" name="mode" value="seconds" checked><span>Seconds</span></label>
+        <label><input type="radio" name="mode" value="percent"><span>Percentage</span></label></div>
+      </fieldset>
+      <button id="submit" class="primary">Compare &amp; save <b>→</b></button>
+      <div id="error" role="alert"></div>
+    </form>
+    <section class="panel result" aria-live="polite">
+      <div id="empty"><div class="tag">SECTOR ANALYSIS</div>
+        <svg viewBox="0 0 420 155" aria-hidden="true">
+          <path d="M18 130H402M18 92H402M18 54H402M18 16H402" stroke="#39413f" stroke-dasharray="4,5" fill="none"/>
+          <path d="M20 118L65 104L102 47Q113 28 133 65L155 92L227 42L258 65L309 26L351 108L400 45" stroke="#79847e" fill="none" stroke-width="3"/>
+          <path d="M20 130L65 114L99 80Q113 57 141 90L155 103L221 65L258 86L303 48L349 104L400 55" stroke="#ccfc68" fill="none" stroke-width="4"/>
+        </svg>
+        <h2>Where did the time go?</h2><p>Compare the example laps or enter your own splits to see which sector deserves a closer look.</p>
+      </div>
+      <div id="report" hidden>
+        <div class="split"><span class="tag" id="reportTitle"></span><span id="status"></span></div>
+        <div class="numbers"><div><small>Net difference</small><strong id="net"></strong></div><div><small>Review focus</small><strong id="focus"></strong></div></div>
+        <p id="reason"></p>
+        <div id="bars"></div>
+        <div class="key"><span>← Faster</span><span>Slower →</span></div>
+        <div class="actions"><button id="review"></button><a id="txt">Text ↓</a><a id="md">Markdown ↓</a></div>
+        <div id="timeline"></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel history"><h2>Recent debriefs</h2><div id="list"></div></section>
+  <footer>Splitbook 1.0 <a href="/docs">REST API →</a></footer>
+</main>
+<script src="/static/app.js"></script>
+</html>

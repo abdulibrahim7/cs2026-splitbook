@@ -1,0 +1,12 @@
+name: splitbook
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      SPLITBOOK_DB: /data/splitbook.sqlite
+    volumes:
+      - debriefs:/data
+volumes:
+  debriefs:

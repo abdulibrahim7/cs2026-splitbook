@@ -1,0 +1,92 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #182F29
+skinparam shadowing false
+skinparam arrowColor #31715A
+skinparam arrowFontColor #182F29
+skinparam arrowFontSize 13
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam padding 4
+skinparam roundcorner 9
+skinparam classBackgroundColor #E9F6DE
+skinparam classBorderColor #31715A
+skinparam actorBackgroundColor #E9F6DE
+skinparam actorBorderColor #31715A
+skinparam usecaseBackgroundColor #E9F6DE
+skinparam usecaseBorderColor #31715A
+skinparam componentBackgroundColor #E9F6DE
+skinparam componentBorderColor #31715A
+skinparam rectangleBackgroundColor #F9FAFC
+skinparam rectangleBorderColor #31715A
+skinparam nodeBackgroundColor #F9FAFC
+skinparam nodeBorderColor #31715A
+skinparam queueBackgroundColor #E9F6DE
+skinparam queueBorderColor #31715A
+skinparam databaseBackgroundColor #E9F6DE
+skinparam databaseBorderColor #31715A
+skinparam participantBackgroundColor #E9F6DE
+skinparam participantBorderColor #31715A
+skinparam cloudBackgroundColor #E9F6DE
+skinparam cloudBorderColor #31715A
+skinparam sequenceGroupBackgroundColor #E9F6DE
+skinparam sequenceGroupBorderColor #31715A
+skinparam sequenceParticipantBackgroundColor #E9F6DE
+skinparam sequenceParticipantBorderColor #31715A
+skinparam sequenceLifeLineBackgroundColor #E9F6DE
+skinparam sequenceLifeLineBorderColor #31715A
+skinparam sequenceArrowColor #31715A
+skinparam sequenceArrowFontColor #182F29
+skinparam stereotypeCBackgroundColor #E9F6DE
+
+hide empty members
+class Debriefs {
+  +run(command)
+  +subscribe(observer)
+  +get(key)
+  +export(key, kind)
+}
+interface Command {
+  +execute(db)
+}
+class SaveComparison
+class ChangeReview
+class Entry
+class TimingCSV {
+  +parse()
+}
+class Open {
+  +apply(action)
+}
+class Reviewed {
+  +apply(action)
+}
+abstract class Report {
+  +render(item)
+  {abstract} +title(text)
+  {abstract} +line(text)
+}
+class TextReport
+class MarkdownReport
+class "record_activity" as logger <<function>>
+class "compare" as compare <<function>>
+class "by_seconds" as raw <<function>>
+class "by_percent" as percent <<function>>
+Command <|.. SaveComparison
+Command <|.. ChangeReview
+Debriefs --> Command : runs
+Debriefs ..> Report : exports
+Debriefs --> logger : notifies
+TimingCSV ..> Entry : creates
+SaveComparison --> Entry
+SaveComparison ..> compare
+compare ..> raw
+compare ..> percent
+ChangeReview ..> Open
+ChangeReview ..> Reviewed
+Report <|-- TextReport
+Report <|-- MarkdownReport
+@enduml

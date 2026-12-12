@@ -1,0 +1,19 @@
+test_import_and_export (tests.test_acceptance.CoachJourney.test_import_and_export) ... ok
+test_invalid_form_and_sheet_leave_no_records (tests.test_acceptance.CoachJourney.test_invalid_form_and_sheet_leave_no_records) ... ok
+test_missing_record_and_bad_transition (tests.test_acceptance.CoachJourney.test_missing_record_and_bad_transition) ... ok
+test_save_review_restart_reopen (tests.test_acceptance.CoachJourney.test_save_review_restart_reopen) ... ok
+test_csv_column_order_is_checked (tests.test_unit.ComparisonTests.test_csv_column_order_is_checked) ... ok
+test_demo_seconds_and_exact_delta (tests.test_unit.ComparisonTests.test_demo_seconds_and_exact_delta) ... ok
+test_first_tied_loss_wins (tests.test_unit.ComparisonTests.test_first_tied_loss_wins) ... ok
+test_initial_slice_regression (tests.test_unit.ComparisonTests.test_initial_slice_regression) ... ok
+test_no_losses (tests.test_unit.ComparisonTests.test_no_losses) ... ok
+test_observer_failure_rolls_back_both_writes (tests.test_unit.ComparisonTests.test_observer_failure_rolls_back_both_writes) ... ok
+test_percentage_reorders_the_same_loss (tests.test_unit.ComparisonTests.test_percentage_reorders_the_same_loss) ... ok
+test_reject_bad_times (tests.test_unit.ComparisonTests.test_reject_bad_times) ... ok
+test_rounding_never_picks_a_false_tie (tests.test_unit.ComparisonTests.test_rounding_never_picks_a_false_tie) ... ok
+test_state_changes (tests.test_unit.ComparisonTests.test_state_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.104s
+
+OK

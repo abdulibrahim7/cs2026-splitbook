@@ -1,0 +1,64 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #182F29
+skinparam shadowing false
+skinparam arrowColor #31715A
+skinparam arrowFontColor #182F29
+skinparam arrowFontSize 13
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam nodesep 26
+skinparam ranksep 34
+skinparam padding 4
+skinparam roundcorner 9
+skinparam classBackgroundColor #E9F6DE
+skinparam classBorderColor #31715A
+skinparam actorBackgroundColor #E9F6DE
+skinparam actorBorderColor #31715A
+skinparam usecaseBackgroundColor #E9F6DE
+skinparam usecaseBorderColor #31715A
+skinparam componentBackgroundColor #E9F6DE
+skinparam componentBorderColor #31715A
+skinparam rectangleBackgroundColor #F9FAFC
+skinparam rectangleBorderColor #31715A
+skinparam nodeBackgroundColor #F9FAFC
+skinparam nodeBorderColor #31715A
+skinparam queueBackgroundColor #E9F6DE
+skinparam queueBorderColor #31715A
+skinparam databaseBackgroundColor #E9F6DE
+skinparam databaseBorderColor #31715A
+skinparam participantBackgroundColor #E9F6DE
+skinparam participantBorderColor #31715A
+skinparam cloudBackgroundColor #E9F6DE
+skinparam cloudBorderColor #31715A
+skinparam sequenceGroupBackgroundColor #E9F6DE
+skinparam sequenceGroupBorderColor #31715A
+skinparam sequenceParticipantBackgroundColor #E9F6DE
+skinparam sequenceParticipantBorderColor #31715A
+skinparam sequenceLifeLineBackgroundColor #E9F6DE
+skinparam sequenceLifeLineBorderColor #31715A
+skinparam sequenceArrowColor #31715A
+skinparam sequenceArrowFontColor #182F29
+skinparam stereotypeCBackgroundColor #E9F6DE
+
+left to right direction
+actor Coach
+rectangle "One computer" {
+  node "One Python process" {
+    [FastAPI and web assets] as app
+    [Debriefs facade] as service
+    [Comparison and review] as domain
+    [Activity observer] as events
+    [Report formats] as exports
+  }
+  database "SQLite" as db
+}
+Coach --> app : local HTTP
+app --> service : commands and queries
+service --> domain : score or transition
+service --> events : notify
+service --> exports : render
+service --> db
+events --> db : append
+@enduml
